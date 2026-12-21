@@ -29,8 +29,8 @@ void smShuffleState(smState* state) {
         case 8: {
             s ^= s >> 12;
             s ^= s << 25;
-            //s ^= s >> 27;
-            //s *= 2685821657736338717ULL;
+            s ^= s >> 27;
+            s *= 2685821657736338717ULL;
 
             break;
         }
@@ -65,9 +65,12 @@ smInt smRand(smState* state, smInt min, smInt max) {
         max = temp;
     }
 
+    smInt range = max - min;
     smInt random = smRandom(state);
 
-    return min + (random % (max - min + 1));
+    if (range == SM_INT_MAX) return random;
+
+    return min + (random % (range + 1));
 }
 
 smFloat smRandomF(smState* state) {
