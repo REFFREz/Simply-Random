@@ -6,6 +6,7 @@
 
 // feel free to change, library can adapt to 16, 32 and 64 bit types.
 typedef uintmax_t smInt;
+typedef intmax_t smSInt;
 typedef double smFloat;
 
 #define SM_INT_MAX UINTMAX_MAX
@@ -32,6 +33,9 @@ smFloat smRandF(smState* state, smFloat min, smFloat max);
 
 smInt* smRandomArray(smState* state, size_t amount);
 smInt* smRandArray(smState* state, size_t amount, smInt min, smInt max);
+
+smSInt smRandS(smState* state, smSInt min, smSInt max);
+smSInt* smRandArrayS(smState* state, size_t amount, smSInt min, smSInt max);
 
 void smShuffleState(smState* state);
 

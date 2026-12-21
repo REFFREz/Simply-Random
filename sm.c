@@ -6,6 +6,20 @@
 
 smInt smGlobalState = 3812309822102323147ULL;
 
+static inline smInt smRange(smInt value, smInt min, smInt max) {
+    if (value < min) return min;
+    if (value > max) return max;
+
+    return value;
+}
+
+static inline smSInt smRangeS(smSInt value, smSInt min, smSInt max) {
+    if (value < min) return min;
+    if (value > max) return max;
+
+    return value;
+}
+
 void smFixState(smState* state) {
     if (state == NULL) {
         if (smGlobalState == 0) smGlobalState = 1337;
@@ -70,7 +84,7 @@ smInt smRand(smState* state, smInt min, smInt max) {
 
     if (range == SM_INT_MAX) return random;
 
-    return min + (random % (range + 1));
+    return smRange(random, min ,max);
 }
 
 smFloat smRandomF(smState* state) {
@@ -107,6 +121,33 @@ smInt* smRandArray(smState* state, size_t amount, smInt min, smInt max) {
 
     for (size_t i = 0; i < amount; i++) {
         out[i] = smRand(state, min, max);
+    }
+
+    return out;
+}
+
+smSInt smRandS(smState* state, smSInt min, smSInt max) {
+    if (state == NULL) {
+        smShuffleState(state);
+
+        if (smGlobalState > INTMAX_MAX) smGlobalState >>= 1;
+        return smRangeS((smSInt)smGlobalState, min, max);
+    } else {
+        smShuffleState(state);
+        state->calls++;
+
+        if (state->state > INTMAX_MAX) return smRangeS((state->state >> 1), min, max);
+    }
+
+    return 0; // cant really reach here can you?
+}
+
+smSInt* smRandArrayS(smState* state, size_t amount, smSInt min, smSInt max) {
+    smSInt* out = malloc(sizeof(smSInt) * amount);
+    if (out == NULL) return NULL;
+
+    for (size_t i = 0; i < amount; i++) {
+        out[i] = smRandS(state, min, max);
     }
 
     return out;
