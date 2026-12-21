@@ -1,6 +1,7 @@
 #include "sm.h"
 
 #include <stdint.h>
+#include <stdlib.h>
 #include <limits.h>
 
 smInt smGlobalState = 3812309822102323147ULL;
@@ -53,7 +54,7 @@ smInt smRandom(smState* state) {
     smFixState(state);
     smShuffleState(state);
 
-    state->calls++;
+    if (state != NULL) state->calls++;
     return state == NULL ? smGlobalState : state->state;
 }
 
@@ -72,7 +73,7 @@ smInt smRand(smState* state, smInt min, smInt max) {
 smFloat smRandomF(smState* state) {
     smInt r = smRandom(state);
 
-    state->calls++;
+    if (state != NULL) state->calls++;
     return (smFloat)r / ((smFloat)SM_INT_MAX + (smFloat)1);
 }
 
