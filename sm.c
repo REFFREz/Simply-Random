@@ -250,3 +250,19 @@ void smRandomPack(smPack* pack) {
         pack->data[i] = smRandom(NULL);
     }
 }
+
+char smRandomDigit(smState* state) {
+    return smRandomCharFrom(state, SM_CHARSET_DIGITS);
+}
+
+char smRandomLetter(smState* state) {
+    return smRandomCharFrom(state, SM_CHARSET_ALPHABET);
+}
+
+char smRandomLetterLowercase(smState* state) {
+    return smRandomCharFrom(state, SM_CHARSET_LOWERCASE);
+}
+
+char smRandomLetterUppercase(smState* state) {
+    smRandomCharFrom(state, SM_CHARSET_UPPERCASE);
+}

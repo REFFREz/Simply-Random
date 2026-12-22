@@ -23,6 +23,7 @@ typedef double smFloat;
 
 #define SM_CHARSET_LOWERCASE "abcdefghijklmnopqrstuvwxyz"
 #define SM_CHARSET_UPPERCASE "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+#define SM_CHARSET_ALPHABET  "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
 #define SM_CHARSET_DIGITS    "0123456789"
 #define SM_CHARSET_HEX       "0123456789abcdef"
 #define SM_CHARSET_ALPHANUM  "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
@@ -62,6 +63,11 @@ char smRandomCharFrom(smState* state, const char* charset);
 
 char* smRandomString(smState* state, size_t length);
 char* smRandomStringFrom(smState* state, size_t length, const char* charset);
+
+char smRandomDigit(smState* state);
+char smRandomLetter(smState* state);
+char smRandomLetterLowercase(smState* state);
+char smRandomLetterUppercase(smState* state);
 
 smState* smCopyState(smState* state);
 smState* smForkState(smState* state);
