@@ -2,6 +2,7 @@
 
 #include <stdint.h>
 #include <stdlib.h>
+#include <string.h>
 #include <limits.h>
 
 smInt smGlobalState = 3812309822102323147ULL;
@@ -90,7 +91,6 @@ smInt smRand(smState* state, smInt min, smInt max) {
 smFloat smRandomF(smState* state) {
     smInt r = smRandom(state);
 
-    if (state != NULL) state->calls++;
     return (smFloat)r / ((smFloat)SM_INT_MAX + (smFloat)1);
 }
 
@@ -127,19 +127,15 @@ smInt* smRandArray(smState* state, size_t amount, smInt min, smInt max) {
 }
 
 smSInt smRandS(smState* state, smSInt min, smSInt max) {
-    if (state == NULL) {
-        smShuffleState(state);
-
-        if (smGlobalState > INTMAX_MAX) smGlobalState >>= 1;
-        return smRangeS((smSInt)smGlobalState, min, max);
-    } else {
-        smShuffleState(state);
-        state->calls++;
-
-        if (state->state > INTMAX_MAX) return smRangeS((state->state >> 1), min, max);
+    if (min > max) {
+        smSInt temp = min;
+        min = max;
+        max = temp;
     }
 
-    return 0; // cant really reach here can you?
+    smInt random = smRandom(state) & INTMAX_MAX;
+
+    return smRangeS((smSInt)random, min, max);
 }
 
 smSInt* smRandArrayS(smState* state, size_t amount, smSInt min, smSInt max) {
@@ -150,5 +146,64 @@ smSInt* smRandArrayS(smState* state, size_t amount, smSInt min, smSInt max) {
         out[i] = smRandS(state, min, max);
     }
 
+    return out;
+}
+
+smBool smRandomBool(smState* state) {
+    return (smBool)smRand(state, 0, 1);
+}
+
+// range is (0.0 - 1.0)
+smBool smRandomBoolP(smState* state, double probability) {
+    smFloat val = smRandF(state, 0, 1);
+
+    return (val < probability) ? SM_TRUE : SM_FALSE;
+}
+
+void smRandomBytes(smState* state, void* buffer, size_t amount) {
+    if (buffer == NULL || amount == 0) return;
+
+    unsigned char* bytes = buffer;
+
+    for (size_t i = 0; i < amount; i++) {
+        // this way the other 56 bits by default type are thrown away
+        bytes[i] = (unsigned char)(smRandom(state) & 0xFF);
+    }
+}
+
+// this can return NULL terminators, new lines, special chars and such
+// use at your own risk
+char smRandomChar(smState* state) {
+    return (char)smRandS(state, 0, CHAR_MAX);
+}
+
+char smRandomCharFrom(smState* state, const char* charset) {
+    if (charset == NULL || charset[0] == '\0') return '\0';
+
+    return charset[smRand(state, 0, strlen(charset) - 1)];
+}
+
+char* smRandomString(smState* state, size_t length) {
+    char* out = malloc((length + 1) * sizeof(char));
+    if (out == NULL) return NULL;
+
+    for (size_t i = 0; i < length; i++) {
+        out[i] = smRandomChar(state);
+        if (out[i] == '\0') out[i] = smRandomCharFrom(state, SM_CHARSET_ALPHANUM);
+    }
+
+    out[length] = '\0';
+    return out;
+}
+
+char* smRandomStringFrom(smState* state, size_t length, const char* charset) {
+    char* out = malloc((length + 1) * sizeof(char));
+    if (out == NULL) return NULL;
+
+    for (size_t i = 0; i < length; i++) {
+        out[i] = smRandomCharFrom(state, charset);
+    }
+
+    out[length] = '\0';
     return out;
 }

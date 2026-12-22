@@ -7,7 +7,11 @@
 // feel free to change, library can adapt to 16, 32 and 64 bit types.
 typedef uintmax_t smInt;
 typedef intmax_t smSInt;
+typedef uint8_t smBool;
 typedef double smFloat;
+
+#define SM_TRUE ((smBool)1)
+#define SM_FALSE ((smBool)0)
 
 #define SM_INT_MAX UINTMAX_MAX
 
@@ -16,6 +20,12 @@ typedef double smFloat;
 
 #define SM_FLOAT_SIZE (sizeof(smFloat))
 #define SM_FLOAT_SIZE_BIT (sizeof(smFloat) * 8)
+
+#define SM_CHARSET_LOWERCASE "abcdefghijklmnopqrstuvwxyz"
+#define SM_CHARSET_UPPERCASE "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+#define SM_CHARSET_DIGITS    "0123456789"
+#define SM_CHARSET_HEX       "0123456789abcdef"
+#define SM_CHARSET_ALPHANUM  "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
 
 extern smInt smGlobalState;
 
@@ -36,6 +46,17 @@ smInt* smRandArray(smState* state, size_t amount, smInt min, smInt max);
 
 smSInt smRandS(smState* state, smSInt min, smSInt max);
 smSInt* smRandArrayS(smState* state, size_t amount, smSInt min, smSInt max);
+
+smBool smRandomBool(smState* state);
+smBool smRandomBoolP(smState* state, double probability); // range is (0.0 - 1.0)
+
+void smRandomBytes(smState* state, void* buffer, size_t amount);
+
+char smRandomChar(smState* state);
+char smRandomCharFrom(smState* state, const char* charset);
+
+char* smRandomString(smState* state, size_t length);
+char* smRandomStringFrom(smState* state, size_t length, const char* charset);
 
 void smShuffleState(smState* state);
 
