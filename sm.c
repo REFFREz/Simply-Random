@@ -207,3 +207,46 @@ char* smRandomStringFrom(smState* state, size_t length, const char* charset) {
     out[length] = '\0';
     return out;
 }
+
+smState* smCopyState(smState* state) {
+    if (state == NULL) return NULL;
+
+    smState* out = malloc(sizeof(smState));
+    if (out == NULL) return NULL;
+
+    out->state = state->state;
+    out->calls = state->calls;
+
+    return out;
+}
+
+smState* smForkState(smState* state) {
+    if (state == NULL) return NULL;
+
+    smState* out = malloc(sizeof(smState));
+    if (out == NULL) return NULL;
+
+    out->state = state->state;
+    smShuffleState(out);
+    out->calls = 0;
+
+    return out;
+}
+
+smPack* smCreatePack(smInt size) {
+    smPack* out = malloc(sizeof(smPack) + size * sizeof(smInt));
+    if (out == NULL) return NULL;
+
+    out->size = size;
+
+    return out;
+}
+
+void smRandomPack(smPack* pack) {
+    if (pack == NULL) return;
+    if (pack->size == 0) return;
+
+    for (size_t i = 0; i < pack->size; i++) {
+        pack->data[i] = smRandom(NULL);
+    }
+}

@@ -36,6 +36,11 @@ typedef struct {
     smInt calls; // just incremented each time state is used
 } smState;
 
+typedef struct {
+    smInt size;
+    smInt data[];
+} smPack;
+
 smInt smRandom(smState* state);
 smInt smRand(smState* state, smInt min, smInt max);
 smFloat smRandomF(smState* state);
@@ -57,6 +62,12 @@ char smRandomCharFrom(smState* state, const char* charset);
 
 char* smRandomString(smState* state, size_t length);
 char* smRandomStringFrom(smState* state, size_t length, const char* charset);
+
+smState* smCopyState(smState* state);
+smState* smForkState(smState* state);
+
+smPack* smCreatePack(smInt size);
+void smRandomPack(smPack* pack);
 
 void smShuffleState(smState* state);
 
