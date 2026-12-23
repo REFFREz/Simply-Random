@@ -30,6 +30,8 @@ void smFixState(smState* state) {
 }
 
 void smShuffleState(smState* state) {
+    if (state != NULL && state->state == 0) state->state = 43281487502387ULL;
+    if (state == NULL && smGlobalState == 0) smGlobalState = 9882137581238ULL;
     smInt s = (state == NULL) ? smGlobalState : state->state;
 
     switch (SM_INT_SIZE) {
