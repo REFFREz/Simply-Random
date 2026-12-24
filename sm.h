@@ -75,6 +75,9 @@ smState* smForkState(smState* state);
 smPack* smCreatePack(smInt size);
 void smRandomPack(smPack* pack);
 
+smState smCreateState();
+smState smCreateStateRandom();
+
 void smShuffleState(smState* state);
 
 #endif

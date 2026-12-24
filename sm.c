@@ -4,6 +4,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <limits.h>
+#include <time.h>
 
 smInt smGlobalState = 3812309822102323147ULL;
 
@@ -267,4 +268,24 @@ char smRandomLetterLowercase(smState* state) {
 
 char smRandomLetterUppercase(smState* state) {
     smRandomCharFrom(state, SM_CHARSET_UPPERCASE);
+}
+
+smState smCreateState() {
+    return (smState) {
+        .calls = 0,
+        .state = 94123875192384ULL
+    };
+}
+
+smState smCreateStateRandom(void) {
+    smState out = { 0 };
+
+    smInt t = (smInt)time(NULL);
+
+    out.state = (t << 32) | t;
+
+    smShuffleState(&out);
+
+    out.calls = 0;
+    return out;
 }
