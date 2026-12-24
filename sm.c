@@ -267,7 +267,7 @@ char smRandomLetterLowercase(smState* state) {
 }
 
 char smRandomLetterUppercase(smState* state) {
-    smRandomCharFrom(state, SM_CHARSET_UPPERCASE);
+    return smRandomCharFrom(state, SM_CHARSET_UPPERCASE);
 }
 
 smState smCreateState() {
@@ -288,4 +288,10 @@ smState smCreateStateRandom(void) {
 
     out.calls = 0;
     return out;
+}
+
+smInt smRandomSign(smState* state) {
+    smShuffleState(state);
+
+    return (state->state << 23) ? 1 : -1;
 }

@@ -56,6 +56,8 @@ smSInt* smRandArrayS(smState* state, size_t amount, smSInt min, smSInt max);
 smBool smRandomBool(smState* state);
 smBool smRandomBoolP(smState* state, double probability); // range is (0.0 - 1.0)
 
+smInt smRandomSign(smState* state);
+
 void smRandomBytes(smState* state, void* buffer, size_t amount);
 
 char smRandomChar(smState* state);
